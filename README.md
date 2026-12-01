@@ -4,7 +4,7 @@ Are hurricanes getting more intense and shifting course?
 
 ## Questions
 1. Has the average peak wind speed of Atlantic storms changed since 1950?
-2. Are storms making landfall in different places than in past decades?
+2. Are storms reaching peak intensity farther north than in past decades?
 3. How can a custom "storm severity index" summarize each storm?
 
 ## Data
