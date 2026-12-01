@@ -1,12 +1,15 @@
 -- Question 1: has storm intensity changed?
--- 03_analysis.sql, Query A: intensity by decade
+-- 03_analysis.sql, Query A: intensity by decade, normalized per season
 SELECT
   decade,
+  COUNT(DISTINCT season) AS seasons,
   COUNT(*) AS storms,
+  ROUND(COUNT(*) / COUNT(DISTINCT season), 1) AS storms_per_season,
   ROUND(AVG(peak_wind_kt), 1) AS avg_peak_wind_kt,
   COUNTIF(peak_wind_kt >= 96) AS major_hurricanes,
   ROUND(COUNTIF(peak_wind_kt >= 96) / COUNT(*) * 100, 1) AS pct_major,
-  ROUND(SUM(ace), 1) AS total_ace
+  ROUND(SUM(ace), 1) AS total_ace,
+  ROUND(SUM(ace) / COUNT(DISTINCT season), 1) AS ace_per_season
 FROM `YOUR_PROJECT_ID.hurricane_project.atlantic_storms`
 WHERE season >= 1950
 GROUP BY decade
