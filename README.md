@@ -39,6 +39,32 @@ Are hurricanes getting more intense and shifting course?
 - **Storm severity index:** ACE, the sum of squared wind speeds (in knots) at 6-hourly observations at tropical-storm strength or higher, divided by 10,000.
 - **Trend view:** decade summaries (normalized per season) and a 10-year rolling average of seasonal ACE.
 
+## SQL + Tableau vs. Python
+
+I built the same analysis twice, once with SQL and Tableau and once in Python, to compare how the two approaches work in practice and what each one adds.
+
+| | SQL + Tableau | Python |
+|---|---|---|
+| **Workflow** | Query in BigQuery, export the results as CSVs, build charts and the dashboard in Tableau | One pipeline: pull, clean, analyze, chart, and deploy from code |
+| **Speed to a first result** | Fast for exploring and for simple summaries | Slower to set up, faster to repeat once written |
+| **Depth of analysis** | Descriptive: decade averages, a rolling average, a severity index (ACE) | Statistical: trend tests, regression with confidence intervals, robustness checks |
+| **Dashboard** | Polished and quick to design by drag and drop | Interactive and fully customizable, hosted with Streamlit |
+| **Reproducibility** | Manual steps (export, upload, rebuild) | Re-runnable end to end from the notebooks |
+
+### What was easier in SQL and Tableau
+SQL and Tableau were the more approachable route. Aggregations such as decade summaries and a 10-year rolling average take only a few lines in SQL, and Tableau turns the results into a clean dashboard quickly. The cost was the hand-off between tools: each result table had to be exported from BigQuery as a CSV and uploaded to Tableau before I could chart it, and any change to a query meant repeating those steps. That made iteration slower than I expected.
+
+### What Python added
+In Python, the whole project lives in one place. I pulled the raw observations, cleaned them, ran the analysis, made the charts, and built the dashboard without switching tools, and changing a step meant re-running code instead of re-exporting files. The Streamlit app turned the charts into an interactive dashboard that anyone can open from a link, with a season filter that updates every chart.
+
+The larger difference was depth. The SQL and Tableau version describes what happened. The Python version tests whether it is more than noise, using Mann-Kendall trend tests, regression with confidence intervals, and a robustness check by storm strength.
+
+### Where the two versions agreed and differed
+The two pipelines produce the same data. The Python storm table matches the SQL table storm for storm (1,747 of 1,747, with identical peak winds and ACE within 0.01), and the decade summaries agree. The versions differ in what they let me conclude. The Tableau charts suggested no northward shift in where storms peak. The Python tests added that peak latitude is lower after about 1980 than before (28.5°N vs. 26.3°N on average) and that the drift is not explained by better detection of weak storms, but that the cause is not identified and no clear trend continues within 1980–2023. They also showed that the apparent rise in seasonal ACE depends on the start year, which a chart alone doesn't reveal.
+
+### Takeaway
+SQL and Tableau are the faster way to explore data and communicate a first answer. Python is the better choice when an answer needs to be tested, repeated, and shared as a working app. I would use SQL and Tableau to explore and present, and Python to check whether the pattern holds.
+
 ## Tools
 SQL (BigQuery) · Tableau · Python (pandas, Plotly, Streamlit)
 
