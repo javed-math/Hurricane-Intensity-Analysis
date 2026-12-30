@@ -12,6 +12,7 @@ Are hurricanes getting more intense and shifting course?
 3. How can a custom "storm severity index" summarize each storm?
 
 ## Key findings
+### Descriptive results (SQL and Tableau)
 *Descriptive analysis, North Atlantic, 1950–2023.*
 - **No steady intensity trend.** Average peak wind stays between about 69 and 75 knots in every decade, and the share of major hurricanes varies between 16% and 24% without a clear direction.
 - **Activity moves in cycles.** Accumulated cyclone energy (ACE) was high in the 1950s and 60s, low from the mid-1970s to the early 1990s, and high again after 1995.
@@ -19,6 +20,13 @@ Are hurricanes getting more intense and shifting course?
 - **More storms recorded per season** since the 1980s, partly reflecting better detection of short-lived storms.
 
 **Limitations:** the 2020s cover only 2020 to 2023; wind estimates before the satellite era are less reliable; no statistical tests are applied in the SQL/Tableau version.
+
+### Statistical tests (Python version)
+- **Intensity:** no significant trend in peak wind or the share of major hurricanes (Mann-Kendall tests, 1950–2023 and the satellite era). The regression confidence interval for peak wind (-0.13 to +0.02 kt/year) rules out a large increase.
+- **ACE:** no significant trend over 1950–2023. An apparent increase after 1966 likely reflects the multi-decade Atlantic cycle, since that start year falls in the quiet 1970s–80s trough.
+- **Storm count:** more storms recorded per season, partly due to better detection of short-lived storms.
+- **Latitude:** *(to be finalized after the robustness check)*
+- **Caveat:** several tests were run, so a few significant results could arise by chance.
 
 ## Data
 - Source: NOAA IBTrACS, via the Google BigQuery public dataset `bigquery-public-data.noaa_hurricanes.hurricanes`
