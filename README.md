@@ -22,10 +22,10 @@ Are hurricanes getting more intense and shifting course?
 **Limitations:** the 2020s cover only 2020 to 2023; wind estimates before the satellite era are less reliable; no statistical tests are applied in the SQL/Tableau version.
 
 ### Statistical tests (Python version)
-- **Intensity:** no significant trend in peak wind or the share of major hurricanes (Mann-Kendall tests, 1950–2023 and the satellite era). The regression confidence interval for peak wind (-0.13 to +0.02 kt/year) rules out a large increase.
+- **No northward shift.** The latitude where storms reach peak intensity rose in the 1970s, then fell and stayed lower from the 1990s on.
 - **ACE:** no significant trend over 1950–2023. An apparent increase after 1966 likely reflects the multi-decade Atlantic cycle, since that start year falls in the quiet 1970s–80s trough.
 - **Storm count:** more storms recorded per season, partly due to better detection of short-lived storms.
-- **Latitude:** *(to be finalized after the robustness check)*
+- **Latitude:** the mean latitude where storms reach peak intensity fell by about 2° between 1950–1979 (28.5°N) and 1980–2023 (26.3°N). The full-period southward slope is as large or larger for hurricanes and major hurricanes, so it isn't explained by better detection of weak storms, but within 1980–2023 there is no clear continuing trend. The split year was chosen after viewing the data, and the cause isn't identified here.
 - **Caveat:** several tests were run, so a few significant results could arise by chance.
 
 ## Data
