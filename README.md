@@ -2,25 +2,38 @@
 
 Are hurricanes getting more intense and shifting course?
 
+**[View the interactive dashboard on Tableau Public](https://public.tableau.com/views/HurricaneIntensityAnalysis/Dashboard)**
+
+![Dashboard](tableau/dashboard.png)
+
 ## Questions
 1. Has the average peak wind speed of Atlantic storms changed since 1950?
 2. Are storms reaching peak intensity farther north than in past decades?
 3. How can a custom "storm severity index" summarize each storm?
 
+## Key findings
+*Descriptive analysis, North Atlantic, 1950–2023.*
+- **No steady intensity trend.** Average peak wind stays between about 69 and 75 knots in every decade, and the share of major hurricanes varies between 16% and 24% without a clear direction.
+- **Activity moves in cycles.** Accumulated cyclone energy (ACE) was high in the 1950s and 60s, low from the mid-1970s to the early 1990s, and high again after 1995.
+- **No sustained northward shift.** The latitude where storms reach peak intensity rose in the 1970s, then fell and stayed lower from the 1990s on.
+- **More storms recorded per season** since the 1980s, partly reflecting better detection of short-lived storms.
+
+**Limitations:** the 2020s cover only 2020 to 2023; wind estimates before the satellite era are less reliable; no statistical tests are applied in the SQL/Tableau version.
+
 ## Data
-- Source: NOAA hurricane data in Google BigQuery public datasets (`bigquery-public-data`)
+- Source: NOAA IBTrACS, via the Google BigQuery public dataset `bigquery-public-data.noaa_hurricanes.hurricanes`
+- Scope: North Atlantic basin, storms reaching at least 34 knots, 1950–2023 for the trend analysis
+
+## Methods
+- **Cleaning:** one row per storm, using the strongest recorded wind (`usa_wind`) and its location.
+- **Storm severity index:** ACE, the sum of squared wind speeds (in knots) at 6-hourly observations at tropical-storm strength or higher, divided by 10,000.
+- **Trend view:** decade summaries (normalized per season) and a 10-year rolling average of seasonal ACE.
 
 ## Tools
-SQL (BigQuery) · Tableau · Python (pandas, Plotly, Streamlit)
+SQL (BigQuery) · Tableau · Python (pandas, Plotly, Streamlit) *(Python version in progress)*
 
 ## Repository structure
-- `sql/` BigQuery queries
-- `tableau/` dashboard screenshots and link
+- `sql/` BigQuery queries (exploration, cleaning, analysis)
+- `tableau/` dashboard screenshot
 - `python/` notebooks and Streamlit app
-- `data/` raw and processed data (small files only)
-
-## Key findings
-*Coming soon*
-
-## Dashboard
-*Link coming soon*
+- `data/processed/` cleaned storm-level data and analysis tables
