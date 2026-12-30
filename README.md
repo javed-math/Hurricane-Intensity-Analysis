@@ -40,7 +40,7 @@ Are hurricanes getting more intense and shifting course?
 - **Trend view:** decade summaries (normalized per season) and a 10-year rolling average of seasonal ACE.
 
 ## Tools
-SQL (BigQuery) · Tableau · Python (pandas, Plotly, Streamlit) *(Python version in progress)*
+SQL (BigQuery) · Tableau · Python (pandas, Plotly, Streamlit)
 
 ## Repository structure
 - `sql/` BigQuery queries (exploration, cleaning, analysis)
