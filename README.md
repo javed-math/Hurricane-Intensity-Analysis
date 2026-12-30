@@ -4,7 +4,7 @@ Are hurricanes getting more intense and shifting course?
 
 **[View the interactive dashboard on Tableau Public](https://public.tableau.com/views/HurricaneIntensityAnalysis/Dashboard)**
 
-![Dashboard](tableau/dashboard.png)
+![Dashboard](tableau/Dashboard.png)
 
 **[Python/Streamlit version of the dashboard](https://hurricane-intensity-analysis-mgons4sgg83zfzxrnjbsqu.streamlit.app/)**
 
