@@ -1,4 +1,11 @@
-streamlit
 pandas
 numpy
+pandas-gbq
+db-dtypes
+matplotlib
+seaborn
 plotly
+scipy
+statsmodels
+pymannkendall
+streamlit
