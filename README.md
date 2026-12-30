@@ -45,3 +45,25 @@ SQL (BigQuery) · Tableau · Python (pandas, Plotly, Streamlit) *(Python version
 - `tableau/` dashboard screenshot
 - `python/` notebooks and Streamlit app
 - `data/processed/` cleaned storm-level data and analysis tables
+
+## How to reproduce
+
+**Run the Streamlit app (no BigQuery needed):**
+1. Install the app requirements: `pip install -r requirements.txt`
+2. From the repository root, run: `streamlit run python/app/app.py`
+
+The app reads the saved CSVs in `data/processed/`, so it works without any Google Cloud account.
+
+**Re-run the notebooks:**
+1. Install the notebook requirements: `pip install -r python/requirements-notebooks.txt`
+2. Run `python/notebooks/01_pull_and_clean.ipynb` first. It pulls the raw data from BigQuery and needs a Google account. Replace `PROJECT_ID` in the first code cell with your own Google Cloud project ID (the free BigQuery sandbox is enough).
+3. Then run `02_analysis.ipynb` (statistical tests) and `03_visualization.ipynb` (charts).
+
+The notebooks expect the repository root as the working directory, so paths like `data/processed` resolve correctly.
+
+**SQL:** the queries in `sql/` run in the BigQuery console, against the public dataset `bigquery-public-data.noaa_hurricanes.hurricanes`.
+
+| File | Purpose |
+|------|---------|
+| `requirements.txt` | Streamlit app dependencies |
+| `python/requirements-notebooks.txt` | Notebook dependencies (adds BigQuery and statistics libraries) |  
